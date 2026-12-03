@@ -88,7 +88,24 @@
 }
 @media (max-width: 720px) {
   html:has(.astryxReport), body:has(.astryxReport), #root:has(.astryxReport) { min-width: 0; }
-  .astryxReport > .reportNav { margin: 10px 10px 0; }
+  .astryxReport > .reportNav { margin: 10px 10px 0; padding: 12px; }
+  .astryxReport .reportBrand { padding-bottom: 12px; }
+  .astryxReport .reportNav nav {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 4px;
+  }
+  .astryxReport .reportNav .navChildren { display: contents; }
+  .astryxReport .reportNav nav button,
+  .astryxReport .reportNav nav .navChildren button {
+    justify-content: flex-start;
+    margin: 0;
+    min-height: 39px;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .astryxReport .reportNav nav button svg { flex-shrink: 0; }
+  .astryxReport .reportNav .navChildren button { color: #495e78; }
+  .astryxReport .reportNav .navChildren button.selected { color: var(--glass-accent); }
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   .astryxReport > .reportNav,
