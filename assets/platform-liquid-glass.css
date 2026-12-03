@@ -118,3 +118,57 @@
 @media (prefers-reduced-motion: reduce) {
   .astryxReport .reportNav nav button { transition: none; }
 }
+
+/* Optical rims and a physically draggable selection, on navigation only. */
+.astryxReport > .reportNav {
+  border-color: rgb(67 103 147 / .17);
+  box-shadow: inset 0 1px 1px #fffffff5,inset 0 -1px 2px #7396c530,0 11px 27px #193b691e,0 2px 4px #283f5819;
+}
+.platform-glass-optics { position:absolute;width:0;height:0;pointer-events:none; }
+.astryxReport .platform-glass-track { position:relative;isolation:isolate;touch-action:pan-y; }
+.astryxReport .platform-glass-track[data-lens-ready]::before {
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:18px; pointer-events:none;
+  background:linear-gradient(153deg,transparent 12%,#fbffff65 33%,#fff1 47%,transparent 63%),
+    radial-gradient(ellipse 82% 37% at 10% 13%,#83b9f767,transparent 94%),
+    radial-gradient(ellipse 82% 39% at 86% 66%,#a59bea4e,transparent 93%),
+    radial-gradient(ellipse 85% 38% at 32% 96%,#65bcd54e,transparent 95%);
+}
+.astryxReport .platform-glass-track > .platform-glass-lens {
+  display:none;position:absolute;left:0;top:0;z-index:0;pointer-events:none;
+  width:var(--lens-w,0px);height:var(--lens-h,0px);
+  transform:translate3d(var(--lens-x,0px),var(--lens-y,0px),0);
+  transition:transform 225ms cubic-bezier(.2,.8,.24,1),width 225ms cubic-bezier(.2,.8,.24,1),height 225ms cubic-bezier(.2,.8,.24,1);
+}
+.astryxReport .platform-glass-track[data-lens-ready] > .platform-glass-lens { display:block; }
+.astryxReport .platform-glass-fluid {
+  position:absolute;inset:-1px 0;border-radius:13px;pointer-events:none;border:1px solid #fff;
+  transform:scale(var(--lens-sx,1),var(--lens-sy,1));
+  background:radial-gradient(ellipse at var(--lens-flare,50%) -20%,#fffffff5,#ffffff41 54%,transparent 76%),
+    linear-gradient(158deg,#effbff8a 10%,#f4fbff67 45%,#a9c8f276 78%,#e1f1ffbf);
+  box-shadow:0 4px 11px #24508b31,0 1px 3px #30577a29,inset 0 2px 2px #fff,inset 0 -2px 3px #6e94c174,inset 2px 0 2px #fff8;
+  -webkit-backdrop-filter:blur(2px) saturate(1.65) contrast(1.07);
+  backdrop-filter:blur(2px) saturate(1.65) contrast(1.07);
+}
+.astryxReport .platform-glass-fluid::after {
+  content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(154deg,#fff8,transparent 23%,transparent 72%,#e7faffb3 92%,#fff7);
+}
+@supports(backdrop-filter:url(#platform-glass-refraction)) {
+  .astryxReport .platform-glass-fluid { backdrop-filter:url(#platform-glass-refraction) saturate(1.65) contrast(1.07); }
+}
+.astryxReport .platform-glass-track button { position:relative;z-index:1;user-select:none;-webkit-user-select:none; }
+.astryxReport .platform-glass-track[data-lens-ready] button:is([aria-current="page"],[aria-selected="true"],.selected) {
+  background:transparent;border-color:transparent;box-shadow:none;color:#123e73;cursor:grab;
+}
+.astryxReport .reportNav .platform-glass-track[data-lens-ready] .navGroup.selected:not([aria-current]) { cursor:pointer; }
+.astryxReport .platform-glass-track[data-lens-dragging] button { cursor:grabbing; }
+.astryxReport .platform-glass-track[data-lens-dragging] > .platform-glass-lens { transition:none; }
+.astryxReport .platform-glass-track[data-lens-dragging] .platform-glass-fluid { box-shadow:0 8px 16px #2e4b8b46,0 1px 3px #30577a2a,inset 0 2px 3px #fff,inset 0 -2px 3px #6e94c18a; }
+@media (prefers-reduced-motion:reduce) {
+  .astryxReport .platform-glass-track > .platform-glass-lens { transition:none; }
+}
+@media (prefers-reduced-transparency:reduce),(forced-colors:active) {
+  .astryxReport .platform-glass-track[data-lens-ready]::before { display:none; }
+  .astryxReport .platform-glass-fluid { background:#fff;border:1px solid #53729b;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none; }
+  .astryxReport .platform-glass-fluid::after { display:none; }
+}
