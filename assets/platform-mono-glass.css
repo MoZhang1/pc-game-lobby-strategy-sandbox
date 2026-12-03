@@ -1,0 +1,74 @@
+/* Mono / Glass: neutral paper, graphite navigation rail, optical controls.
+   No data, chart series colors or application routing are changed. */
+.astryxReport {
+  --glass-ink:#232929; --glass-muted:#505a5d; --glass-accent:#232b26;
+  --glass-line:#d9dfdd; --glass-ambient:0 16px 36px #27353318,0 2px 6px #27353313;
+  --line:#dce1df; --mono-key:#d9ef87; --mono-dark:#282f2e;
+  background:radial-gradient(ellipse at 52% 0%,#fbfcfb 0%,transparent 55%),linear-gradient(146deg,#eef1ef,#e2e7e5 56%,#e9edeb);
+  color:var(--glass-ink);
+}
+.astryxReport > .reportNav {
+  background:linear-gradient(150deg,#f8faf9,#e9eeeb);border-color:#fff;
+  box-shadow:inset 0 1px 1px #fff,0 14px 34px #26373326,0 3px 8px #2637331a;
+  color:var(--glass-ink);backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.astryxReport .reportBrand span {color:#232929;letter-spacing:-.025em}
+.astryxReport .reportBrand small,.astryxReport .reportNav :is(.navSectionLabel,p) {color:#56615e}
+.astryxReport .reportNav nav button,.astryxReport .reportNav nav .navChildren button {color:#3c4744}
+.astryxReport .reportNav nav button:hover {color:#222a26;background:#fff9}
+.astryxReport .reportNav nav button.selected,.astryxReport .reportNav nav button[aria-current="page"] {
+  color:#263122;border-color:#dce9bf;background:linear-gradient(155deg,#f9fdf4,#e8f1d5);
+}
+.astryxReport .platform-glass-track[data-lens-ready]::before {background:linear-gradient(150deg,#f8faf738,transparent 38%,#aebbb432 90%)}
+.astryxReport .platform-glass-fluid {
+  background:radial-gradient(ellipse at var(--lens-flare,50%) -15%,#fff 0%,#fff7 54%,transparent 79%),linear-gradient(155deg,#f7fbee,#ecf3df 48%,#d7e5c7);
+  box-shadow:0 4px 10px #273b282f,inset 0 1px 1px #fff,inset 0 -2px 3px #83987162;
+  border-color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.astryxReport .platform-glass-fluid::after {background:linear-gradient(145deg,#fff7,transparent 33%,transparent 72%,#f8fff2a0)}
+.astryxReport .platform-glass-track[data-lens-ready] button:is([aria-current="page"],[aria-selected="true"],.selected) {color:#223026}
+.astryxReport .platform-glass-track[data-lens-dragging] .platform-glass-fluid {box-shadow:0 6px 15px #39473b42,inset 0 1px 1px #fff,inset 0 -2px 3px #83987166}
+.astryxReport .reportMain :is(.filterCard,.filterBar,.pcc-date-filter,.kpi-filters) {
+  border-color:#fff;background:linear-gradient(150deg,#f9fbfa,#ebf0ed);
+  border-radius:15px;box-shadow:inset 0 1px 1px #fff,0 4px 12px #26363114;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.astryxReport .reportMain :is(.metricCard,.chartCard,.tableCard,.panelCard,.geoTableCard,.targetGameCard,.bannerCard,.channelCard,.astryx-card,.kpi-card) {
+  background-color:#fdfefd;border-color:#dce2de;border-radius:15px;box-shadow:0 5px 13px #2b3a3410,inset 0 1px #fff;
+}
+.astryxReport .reportMain :is(.filterCard,.filterBar,.pcc-date-filter,.kpi-filters) :is(select,input:not([type="checkbox"]):not([type="radio"]):not([type="range"])),
+.astryxReport .reportMain :is(.activeDistributionTabs,.gf-subnav) button {
+  background:linear-gradient(#fff,#eef1ef);border:1px solid #d4dcd8;color:#2c3733;border-radius:999px;
+  box-shadow:inset 0 1px 1px #fff,0 2px 4px #22302b15;
+}
+.astryxReport .reportMain :is(.activeDistributionTabs,.gf-subnav) button:is(.selected,[aria-selected="true"]) {
+  background:linear-gradient(#e7f5bc,#d5e99a);color:#243019;border-color:#afc579;
+  box-shadow:inset 0 1px #f8ffdf,0 2px 5px #4b5c302a;
+}
+.astryxReport .reportMain :is(.kpi-reset,.pcc-date-filter button[type="submit"],.filterCard button[type="submit"],.filterBar button[type="submit"]) {
+  background:linear-gradient(#414a47,#222b28);color:#fff;border-color:#242d2a;border-radius:999px;
+  box-shadow:inset 0 1px #ffffff37,0 3px 5px #27363125;
+}
+.astryxReport .reportMain :is(.kpi-reset,.pcc-date-filter button[type="submit"],.filterCard button[type="submit"],.filterBar button[type="submit"]):hover {background:#34433a;color:#fff}
+.astryxReport :is(button,select,input):focus-visible {outline:2px solid #435a2e;outline-offset:2px}
+@media(min-width:981px){
+ .astryxReport > .reportNav {padding-left:44px;isolation:isolate}
+ .astryxReport > .reportNav::before {
+   content:"";position:absolute;z-index:-1;pointer-events:none;inset:8px auto 8px 8px;width:31px;border-radius:12px;
+   background:linear-gradient(160deg,#454b48,#242a29 62%,#2e3532);box-shadow:inset 0 1px #ffffff45,0 4px 9px #27363138;
+ }
+ .astryxReport > .reportNav .reportBrand {position:relative;padding-left:10px}
+ .astryxReport > .reportNav .reportBrand::before {content:"✦";position:absolute;left:-28px;top:4px;color:#f7fff5;font-size:15px;line-height:18px;pointer-events:none}
+ .astryxReport > .reportNav nav button:not(.dashboardCelebrationButton):not(.dashboardParadeFlag) {padding-left:10px;min-width:0}
+ .astryxReport > .reportNav nav button:not(.dashboardCelebrationButton):not(.dashboardParadeFlag) > svg:first-child {
+   position:absolute;left:-29px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:#e7eeeb;pointer-events:none;
+ }
+ .astryxReport > .reportNav nav button:is(.selected,[aria-current="page"]) > svg:first-child {color:#e4f692}
+ .astryxReport > .reportNav nav .navChildren button {padding-left:19px}
+}
+@media(max-width:720px){
+ .astryxReport > .reportNav {background:#edf1ef}
+ .astryxReport .reportNav nav button.selected,.astryxReport .reportNav nav button[aria-current="page"] {background:#e4efca}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ .astryxReport .platform-glass-fluid{background:#f1f5e8;box-shadow:none}
+}
