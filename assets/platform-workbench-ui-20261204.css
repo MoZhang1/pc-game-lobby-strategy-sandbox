@@ -1,0 +1,115 @@
+/* Whole-workbench preview. Production bundle, data and handlers stay unchanged.
+   Neutral app surfaces; graphite primary line; secondary series remain separable. */
+.astryxReport {
+ --work-ivory:#f5f7f6; --work-white:#fafcfb; --work-ash:#e8edec; --work-ink:#292e2d;
+ --work-muted:#5d6966; --work-line:#d6dedd; --work-lime:#d9ee71;
+ --work-card:0 4px 10px #25383213,inset 0 1px #fff;
+ --work-line-main:#303b39; --work-line-secondary:#94742f;
+ --glass-ink:var(--work-ink); --glass-muted:var(--work-muted); --glass-accent:var(--work-ink);
+ background:linear-gradient(146deg,#f2f4f3 8%,#e1e6e5 72%,#e8eceb);
+}
+.astryxReport .reportMain :is(.pageIntro,.pcc-header,.gde-heading){
+ background:transparent;box-shadow:none;border:0;border-radius:0;padding-inline:0;margin-top:0;
+}
+.astryxReport .reportMain :is(.pcc-header,.gde-heading,.official-kpi .pageIntro) h1{
+ color:var(--work-ink);font-weight:680;letter-spacing:-.04em;font-size:clamp(22px,2.15vw,32px);line-height:1.15;
+}
+.astryxReport .reportMain :is(.official-kpi,.pcc-dashboard,.gde-app) {
+ color:var(--work-ink);max-width:none;
+}
+.astryxReport .reportMain :is(.astryx-card,.targetGameCard,.kpi-card,.pcc-toolbar,.pcc-image-scroll,.pcc-method,.pcc-dialog,.pr-card,.pr-panel,.gf-card,.gf-table-wrap,.gf-score,.gf-chart,.gf-panel) {
+ border-color:#fdfefd;border-radius:11px;background-color:var(--work-white);box-shadow:var(--work-card);
+}
+.astryxReport .reportMain :is(.pcc-toolbar,.kpi-filters,.filterCard,.pr-controls,.gf-subnav){
+ background:linear-gradient(#f1f4f4,#e8edec);border:1px solid #f8fbfa;box-shadow:0 1px 4px #25383211,inset 0 1px #fff;
+}
+.astryxReport .reportMain :is(.pcc-method,.targetConclusion){
+ background:#eff3f0;border:1px solid #dce3de;
+}
+.astryxReport .reportMain .astryxMetric b,
+.astryxReport .reportMain .kpi-card h2 {font-variant-numeric:tabular-nums}
+.astryxReport .reportMain :is(.pageIntro p,.pcc-header p,.gde-heading p,.sectionTitle p){color:var(--work-muted)}
+.astryxReport .reportNav nav .navChildren button[aria-current="page"]::after {
+ content:"";margin-left:auto;width:6px;height:6px;border-radius:50%;background:#a2bb37;box-shadow:0 0 0 2px #e3eeba;
+}
+.astryxReport .reportMain .trendLegend{
+ display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;
+}
+.astryxReport .reportMain .trendLegend > span{
+ display:inline-flex;align-items:center;gap:5px;font-size:10px;padding:2px 6px;border-radius:5px;
+ border:1px solid #dde5e1;background:#f0f4f1;color:#3f4c45;line-height:1.3;
+}
+.astryxReport .reportMain .trendLegend > span > i{border-top-width:2px;border-radius:2px;min-width:11px}
+.astryxReport .reportMain .astryxTrend .axisLabel{fill:#5b6965}
+.astryxReport .reportMain .astryxTrend :is(.eventSeriesLine,polyline[style]) {stroke-width:2.45px;stroke-linecap:round;stroke-linejoin:round}
+.astryxReport .reportMain :is(.astryxTrend,.pr-app,.gf-page) svg{overflow:visible}
+.astryxReport .reportMain .official-kpi .kpi-key {color:var(--work-muted)}
+.astryxReport .reportMain .official-kpi .kpi-key-actual::before {border-top-color:var(--work-line-main)}
+.astryxReport .reportMain .official-kpi .kpi-key-target::before {border-top-color:#77697e}
+.astryxReport .reportMain .official-kpi svg.kpi-plot path[stroke="#1059ad"]{stroke:var(--work-line-main)}
+.astryxReport .reportMain .official-kpi svg.kpi-plot circle[fill="#1059ad"]{fill:var(--work-line-main)}
+.astryxReport .reportMain .official-kpi svg.kpi-plot circle[stroke="#1059ad"]{stroke:var(--work-line-main)}
+/* Retain independent series and their keyboard/hover behavior; style line and legend swatch identically. */
+.astryxReport .astryxTrend :is(.eventSeriesLine,polyline)[style*="rgb(44, 109, 190)"]{stroke:#303b39!important}
+.astryxReport .trendLegend i[style*="rgb(44, 109, 190)"]{border-color:#303b39!important}
+.astryxReport .astryxTrend :is(circle,rect)[style*="rgb(44, 109, 190)"]{fill:#303b39!important}
+.astryxReport .astryxTrend :is(.eventSeriesLine,polyline)[style*="rgb(199, 125, 24)"]{stroke:#9b732c!important}
+.astryxReport .trendLegend i[style*="rgb(199, 125, 24)"]{border-color:#9b732c!important}
+.astryxReport .astryxTrend :is(circle,rect)[style*="rgb(199, 125, 24)"]{fill:#9b732c!important}
+.astryxReport .astryxTrend :is(.eventSeriesLine,polyline)[style*="rgb(27, 141, 99)"]{stroke:#397760!important}
+.astryxReport .trendLegend i[style*="rgb(27, 141, 99)"]{border-color:#397760!important}
+.astryxReport .astryxTrend :is(circle,rect)[style*="rgb(27, 141, 99)"]{fill:#397760!important}
+.astryxReport .astryxTrend :is(.eventSeriesLine,polyline)[style*="rgb(139, 95, 191)"]{stroke:#87669b!important}
+.astryxReport .trendLegend i[style*="rgb(139, 95, 191)"]{border-color:#87669b!important}
+.astryxReport .astryxTrend :is(circle,rect)[style*="rgb(139, 95, 191)"]{fill:#87669b!important}
+.astryxReport .astryxTrend :is(.eventSeriesLine,polyline)[style*="rgb(192, 78, 115)"]{stroke:#985367!important}
+.astryxReport .trendLegend i[style*="rgb(192, 78, 115)"]{border-color:#985367!important}
+.astryxReport .astryxTrend :is(circle,rect)[style*="rgb(192, 78, 115)"]{fill:#985367!important}
+@media(min-width:981px){
+ .astryxReport{width:calc(100% - clamp(44px,5.2vw,78px));padding-top:29px;grid-template-columns:240px minmax(0,1fr);}
+ .astryxReport > .reportNav{
+   --preview-nav-gutter:61px; --preview-rail-inset:8px; --preview-rail-width:35px;
+   --preview-rail-offset:calc(var(--preview-rail-inset) + var(--preview-rail-width) / 2 - var(--preview-nav-gutter));
+   width:240px;padding-left:var(--preview-nav-gutter);border-color:#fdfffd;background:linear-gradient(145deg,#f7f9f8,#e9eeec);
+ }
+ .astryxReport > .reportNav::before{left:var(--preview-rail-inset);width:var(--preview-rail-width)}
+ .astryxReport > .reportNav::after{left:calc(var(--preview-rail-inset) - 1px);width:calc(var(--preview-rail-width) + 2px)}
+ .astryxReport .reportNav .reportBrand::before{left:var(--preview-rail-offset)!important;transform:translateX(-50%)!important}
+ /* Match the dark rail center; override the original theme's important icon offset. */
+ .astryxReport .reportNav nav .navGroup>svg:first-child{
+   left:calc(var(--preview-rail-offset) - 1px)!important;top:50%!important;
+   transform:translate(-50%,-50%)!important;pointer-events:none;
+ }
+ .astryxReport .reportNav nav .navGroup.selected>svg:first-child{color:var(--work-lime)}
+ .astryxReport .reportMain .globalMetrics>.astryxMetric:first-child b {color:var(--work-ink)}
+ /* PC and Android active overview: compose the existing metric strip and chart as one surface. */
+ .astryxReport .reportContent:has(>.targetMetrics):has(>.targetConclusion):has(>.pageSection>.chartCard>.astryxTrend){
+   display:grid;grid-template-columns:minmax(162px,21%) minmax(0,1fr);row-gap:0;column-gap:0;
+ }
+ .astryxReport .reportContent:has(>.targetMetrics):has(>.targetConclusion):has(>.pageSection>.chartCard>.astryxTrend)>*{grid-column:1/-1;min-width:0;}
+ .astryxReport .reportContent:has(>.targetMetrics):has(>.targetConclusion):has(>.pageSection>.chartCard>.astryxTrend)>.pageIntro{grid-row:1}
+ .astryxReport .reportContent:has(>.targetMetrics):has(>.targetConclusion):has(>.pageSection>.chartCard>.astryxTrend)>.activeDistributionTabs{grid-row:2}
+ .astryxReport .reportContent:has(>.targetMetrics):has(>.targetConclusion):has(>.pageSection>.chartCard>.astryxTrend)::after{
+  content:"";grid-column:1/-1;grid-row:3;pointer-events:none;margin:0 0 12px;
+  background:#fafcfaf4;border:1px solid white;border-radius:12px;box-shadow:var(--work-card);
+ }
+ .astryxReport .reportContent:has(>.targetMetrics):has(>.targetConclusion):has(>.pageSection>.chartCard>.astryxTrend)>.targetMetrics{
+  grid-column:1;grid-row:3;z-index:1;margin:9px 0 23px 10px;padding:2px 7px 0 0;display:flex;flex-direction:column;gap:0;border-right:1px solid var(--work-line);
+ }
+ .astryxReport .reportContent:has(>.targetMetrics):has(>.targetConclusion):has(>.pageSection>.chartCard>.astryxTrend)>.targetMetrics>*{
+  background:transparent!important;box-shadow:none!important;border:none!important;border-radius:0!important;border-bottom:1px solid var(--work-line)!important;
+  min-height:0!important;padding:6px 1px!important;
+ }
+ .astryxReport .reportContent:has(>.targetMetrics):has(>.targetConclusion):has(>.pageSection>.chartCard>.astryxTrend)>.targetMetrics>*:last-child{border-bottom:0!important}
+ .astryxReport .reportContent:has(>.targetMetrics):has(>.targetConclusion)>.pageSection:has(>.chartCard>.astryxTrend){
+   grid-column:2;grid-row:3;z-index:1;margin:0;padding:13px 10px 16px 12px;
+ }
+ .astryxReport .reportContent:has(>.targetMetrics):has(>.targetConclusion)>.pageSection:has(>.chartCard>.astryxTrend)>.chartCard{
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 0 5px!important;
+ }
+ .astryxReport .reportContent:has(>.targetMetrics):has(>.targetConclusion):has(>.pageSection>.chartCard>.astryxTrend)>.targetConclusion{grid-row:4}
+}
+@media(max-width:980px){
+ .astryxReport .reportNav{background:var(--work-ash)}
+ .astryxReport .reportMain :is(.pcc-header,.gde-heading,.official-kpi .pageIntro) h1{font-size:22px;}
+}
