@@ -1,0 +1,15 @@
+.astryxReport .dashboard-theme-control { margin-top:auto; padding:8px 2px 6px; flex:none; }
+.astryxReport .reportNav .dashboard-theme-control + p { margin-top:0; }
+.astryxReport .dashboard-theme-toggle {
+  display:flex; align-items:center; gap:7px; width:100%; min-height:34px; padding:5px 8px;
+  font:inherit; font-size:12px; text-align:left; color:var(--glass-ink,#293033);
+  border:1px solid #b7c0be; border-radius:7px; background:#fcfdfc; cursor:pointer;
+}
+.astryxReport .dashboard-theme-toggle:hover { background:#eef2ef; }
+.astryxReport .dashboard-theme-toggle:focus-visible { outline:2px solid #526928; outline-offset:2px; }
+.astryxReport .dashboard-theme-label { margin-inline-start:auto; color:#42514d; font-size:11px; white-space:nowrap; }
+html[data-dashboard-theme="workbench"] .astryxReport .platform-glass-lens { display:none!important; }
+@media(max-width:720px) {
+  .astryxReport .dashboard-theme-control { padding:6px 2px 4px; }
+  .astryxReport .dashboard-theme-toggle { width:auto; min-height:44px; }
+}
