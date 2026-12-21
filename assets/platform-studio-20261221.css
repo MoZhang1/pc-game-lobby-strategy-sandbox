@@ -1,0 +1,171 @@
+/* One fixed style. Glass on navigation/selection; data surfaces stay opaque. */
+html[data-platform-ui="studio"] {
+  color-scheme: light;
+  background:#eeefeb;
+  --studio-ink:#202823;
+  --studio-muted:#4d5b53;
+  --studio-accent:#395a4d;
+  --studio-line:#dce2da;
+  --studio-paper:#fff;
+  --studio-shadow:0 2px 5px #202a210b,0 10px 26px #202a2108;
+}
+[data-platform-ui="studio"] body:has(.astryxReport) {
+  margin:0;
+  background:radial-gradient(ellipse at 13% 0%,#fdfbf5 0%,transparent 48rem),
+    radial-gradient(ellipse at 90% 20%,#deebe357 0%,transparent 45rem),#eeefeb;
+}
+[data-platform-ui="studio"] .astryxReport {
+  --work-ink:var(--studio-ink);--work-muted:var(--studio-muted);
+  --work-white:var(--studio-paper);--work-card:var(--studio-shadow);
+  --glass-ink:var(--studio-ink);--glass-muted:var(--studio-muted);--glass-accent:var(--studio-accent);
+  --work-line-main:#315746;--work-line-secondary:#80572e;
+  background:transparent;color:var(--studio-ink);
+  width:min(1540px,calc(100% - 48px));max-width:none;
+}
+[data-platform-ui="studio"] .astryxReport > .reportNav {
+  padding:16px 13px 12px;
+  border-radius:22px;
+  border:1px solid #fff;
+  color:var(--studio-ink);
+  background:linear-gradient(142deg,#ffffffed,#f2f4eedb 68%,#e2eae2cf);
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px #76837723,0 12px 32px #283e2c16;
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);
+  backdrop-filter:blur(16px) saturate(1.15);
+}
+[data-platform-ui="studio"] .astryxReport > .reportNav::before,
+[data-platform-ui="studio"] .astryxReport > .reportNav::after,
+[data-platform-ui="studio"] .astryxReport > .reportNav .reportBrand::before {content:none}
+[data-platform-ui="studio"] .astryxReport .reportNav .reportBrand {padding:3px 9px 16px}
+[data-platform-ui="studio"] .astryxReport .reportNav .reportBrand span {
+  color:var(--studio-ink);font-size:17px!important;letter-spacing:-.025em
+}
+[data-platform-ui="studio"] .astryxReport .reportNav .reportBrand small {color:var(--studio-muted);font-size:11px}
+[data-platform-ui="studio"] .astryxReport .reportNav nav {gap:4px}
+[data-platform-ui="studio"] .astryxReport .reportNav nav button,
+[data-platform-ui="studio"] .astryxReport .reportNav nav .navGroup {
+  min-height:37px;padding:6px 9px!important;gap:8px;border-radius:10px;color:var(--studio-ink);font-size:13px
+}
+[data-platform-ui="studio"] .astryxReport .reportNav nav .navChildren button {
+  min-height:34px;padding:6px 9px!important;color:var(--studio-muted);font-size:12px
+}
+[data-platform-ui="studio"] .astryxReport .reportNav nav button:not(.dashboardCelebrationButton):not(.dashboardParadeFlag)>svg:first-child {
+  position:static!important;inset:auto!important;transform:none!important;width:15px;height:15px;color:var(--studio-accent);flex-shrink:0
+}
+[data-platform-ui="studio"] .astryxReport .reportNav nav .navChildren button[aria-current="page"]::after {
+  background:#628469;box-shadow:none
+}
+[data-platform-ui="studio"] .astryxReport .platform-glass-track[data-lens-ready]::before {
+  background:radial-gradient(ellipse at 2% 0%,#fff9,transparent 75%),linear-gradient(145deg,#edf1ea66,#dae5dc71);border-radius:12px
+}
+[data-platform-ui="studio"] .astryxReport .platform-glass-track[data-lens-ready] button:is(.selected,[aria-current="page"],[aria-selected="true"]) {
+  background:transparent;border-color:transparent;box-shadow:none;color:#213b2d
+}
+[data-platform-ui="studio"] .astryxReport .platform-glass-fluid {
+  background:radial-gradient(ellipse at var(--lens-flare,50%) -19%,#fffffff5,#ffffff40 52%,transparent 74%),
+    linear-gradient(155deg,#ffffff74,#edf5e97a 53%,#c3d6c6a3);
+  border-color:#ffffffec;
+  box-shadow:inset 0 1px 2px #fff,inset 0 -2px 3px #73917a38,0 2px 6px #32594324;
+  -webkit-backdrop-filter:blur(2px) saturate(1.3);
+  backdrop-filter:blur(2px) saturate(1.3);
+}
+[data-platform-ui="studio"] .astryxReport .platform-glass-fluid::after {
+  background:linear-gradient(155deg,#ffffffa0,transparent 25%,transparent 80%,#eff9edaa)
+}
+@supports(backdrop-filter:url(#platform-glass-refraction)) {
+  [data-platform-ui="studio"] .astryxReport .platform-glass-fluid {
+    backdrop-filter:url(#platform-glass-refraction) saturate(1.3)
+  }
+}
+[data-platform-ui="studio"] .astryxReport .reportMain :is(.chartCard,.tableCard,.panelCard,.geoTableCard,.targetGameCard,.astryx-card,.kpi-card,.gf-card,.pr-card) {
+  background:var(--studio-paper);border-color:var(--studio-line);border-radius:16px;box-shadow:var(--studio-shadow)
+}
+[data-platform-ui="studio"] .astryxReport .reportMain :is(.filterCard,.filterBar,.kpi-filters,.pcc-toolbar,.pr-controls) {
+  background:#f8faf7;border-color:#dce4db;border-radius:14px;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+[data-platform-ui="studio"] .astryxReport .reportMain .official-kpi {
+  --kpi-border:var(--studio-line);--kpi-muted:var(--studio-muted);--kpi-accent:var(--studio-accent);
+  color:var(--studio-ink)
+}
+[data-platform-ui="studio"] .astryxReport .official-kpi .pageIntro {
+  padding-block:5px 11px;margin-bottom:10px
+}
+[data-platform-ui="studio"] .astryxReport .official-kpi .pageIntro h1 {
+  font-weight:720;letter-spacing:-.032em;font-size:clamp(24px,2.4vw,34px)
+}
+[data-platform-ui="studio"] .astryxReport .official-kpi .pageIntro > span {
+  border:1px solid #dce5db;border-radius:999px;background:#f7faf5;color:#3e5847;padding:5px 10px
+}
+[data-platform-ui="studio"] .astryxReport .official-kpi .kpi-filters {padding:12px 14px;margin-bottom:13px}
+[data-platform-ui="studio"] .astryxReport .official-kpi .kpi-filter-fields select {
+  border-radius:8px;border-color:#cbd7cd;color:var(--studio-ink);background:#fff;box-shadow:none
+}
+[data-platform-ui="studio"] .astryxReport .official-kpi .kpi-grid {gap:16px}
+[data-platform-ui="studio"] .astryxReport .official-kpi .kpi-card {padding:16px 17px 14px}
+[data-platform-ui="studio"] .astryxReport .official-kpi .kpi-card h3 {font-size:15px;color:var(--studio-ink);font-weight:680}
+[data-platform-ui="studio"] .astryxReport .official-kpi .kpi-top {margin:7px 0 4px;gap:9px}
+[data-platform-ui="studio"] .astryxReport .official-kpi .kpi-top strong {
+  color:#1d3026;font-size:clamp(26px,2.5vw,36px);font-weight:720;letter-spacing:-.038em
+}
+[data-platform-ui="studio"] .astryxReport .official-kpi .kpi-tier {
+  background:#eaf3ec;color:#264f39;border-radius:6px
+}
+[data-platform-ui="studio"] .astryxReport .official-kpi .kpi-low {
+  background:#fff0eb;color:#8d3128;border-radius:6px
+}
+[data-platform-ui="studio"] .astryxReport .official-kpi :is(.kpi-date,.kpi-method,.kpi-key) {color:var(--studio-muted)}
+[data-platform-ui="studio"] .astryxReport .official-kpi .kpi-targets {max-width:none}
+[data-platform-ui="studio"] .astryxReport .official-kpi .kpi-targets li {border-color:#e3e8e1;background:#f7f9f6;border-radius:8px}
+[data-platform-ui="studio"] .astryxReport .official-kpi .kpi-targets li strong {font-size:11px;color:#283a30}
+[data-platform-ui="studio"] .astryxReport :is(button,select,input,a):focus-visible {outline:2px solid #375e4a;outline-offset:2px}
+@media(min-width:1280px) {
+  [data-platform-ui="studio"] .astryxReport .official-kpi .kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:980px) {
+  [data-platform-ui="studio"] .astryxReport {width:auto;max-width:none;}
+  [data-platform-ui="studio"] .astryxReport > .reportNav {padding:9px 10px;border-radius:16px}
+  [data-platform-ui="studio"] .astryxReport .reportNav .reportBrand {padding:3px 5px 10px}
+}
+@media(max-width:540px) {
+  [data-platform-ui="studio"] .astryxReport .official-kpi .kpi-card {padding:13px 11px}
+  [data-platform-ui="studio"] .astryxReport .official-kpi .pageIntro h1 {font-size:25px}
+  [data-platform-ui="studio"] .astryxReport .official-kpi .kpi-targets li strong {font-size:10px}
+  [data-platform-ui="studio"] .astryxReport .official-kpi .kpi-filter-fields {gap:7px}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active) {
+  [data-platform-ui="studio"] .astryxReport > .reportNav,
+  [data-platform-ui="studio"] .astryxReport .platform-glass-fluid {
+    background:#f1f5ee;border-color:#5e7265;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none
+  }
+}
+/* Retire the faux window chrome and reactivate only the selected optical lens. */
+[data-platform-ui="studio"] .astryxReport::before {content:none}
+[data-platform-ui="studio"] .astryxReport .platform-glass-track {touch-action:pan-y}
+[data-platform-ui="studio"] .astryxReport .platform-glass-track[data-lens-ready]::before,
+[data-platform-ui="studio"] .astryxReport .platform-glass-track[data-lens-ready] > .platform-glass-lens {display:block!important}
+[data-platform-ui="studio"] .astryxReport :is(.reportNav nav,.reportMain .activeDistributionTabs,.reportMain .gf-subnav).platform-glass-track[data-lens-ready] button:is(.selected,[aria-current="page"],[aria-selected="true"]) {
+  background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#213b2d!important;
+}
+[data-platform-ui="studio"] .astryxReport .reportMain :is(.activeDistributionTabs,.gf-subnav).platform-glass-track[data-lens-ready] button:is(.selected,[aria-selected="true"]),
+[data-platform-ui="studio"] .astryxReport .reportNav .platform-glass-track[data-lens-ready] button[aria-current="page"] {cursor:grab!important}
+[data-platform-ui="studio"] .astryxReport .platform-glass-track[data-lens-dragging] button {cursor:grabbing!important}
+@media(min-width:981px){
+  [data-platform-ui="studio"] .astryxReport {padding-top:13px}
+}
+@media(max-width:540px){
+  [data-platform-ui="studio"] .astryxReport .reportNav nav {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px
+  }
+  [data-platform-ui="studio"] .astryxReport .reportNav nav :is(button,.navGroup,.navChildren button) {
+    min-height:34px;margin:0;padding:4px 6px!important;font-size:11px;line-height:1.2;white-space:normal
+  }
+  [data-platform-ui="studio"] .astryxReport .reportNav nav .navChildren {display:contents}
+  [data-platform-ui="studio"] .astryxReport .official-kpi .kpi-filters {display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:10px}
+  [data-platform-ui="studio"] .astryxReport .official-kpi .kpi-filters .filterCopy {padding:0;margin:0;background:none}
+  [data-platform-ui="studio"] .astryxReport .official-kpi .kpi-filter-fields {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;width:100%}
+  [data-platform-ui="studio"] .astryxReport .official-kpi .kpi-filter-fields label,
+  [data-platform-ui="studio"] .astryxReport .official-kpi .kpi-filter-fields select {width:100%;max-width:none;min-width:0}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active) {
+  [data-platform-ui="studio"] .astryxReport .platform-glass-track[data-lens-ready]::before {display:none!important}
+}
